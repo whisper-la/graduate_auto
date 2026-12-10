@@ -1,0 +1,19 @@
+__include__: ['./rt-detrv4-s.yml']
+
+output_dir: third_party/cityscapes-finetune/output/rt-detrv4-m-120ep/seed3407
+
+HGNetv2:
+    name: B2
+
+HybridEncoder:
+    in_channels: [384, 768, 1536]
+    expansion: 1.0
+    depth_mult: 0.67
+
+DFINETransformer:
+    num_layers: 4
+
+optimizer:
+    params:
+        - {params: '^(?=.*backbone)(?!.*bn).*$', lr: 0.00004}
+        - {params: '^(?=.*(?:norm|bn)).*$', weight_decay: 0.0}

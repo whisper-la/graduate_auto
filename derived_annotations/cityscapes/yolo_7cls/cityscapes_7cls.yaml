@@ -1,0 +1,13 @@
+# 本地 Cityscapes 七类统一 YOLO 数据配置，所有 YOLO 系方法共用。
+path: /root/graduate_auto/derived_annotations/cityscapes/yolo_7cls
+train: images/train
+val: images/val
+nc: 7
+names:
+  0: pedestrian
+  1: rider
+  2: car
+  3: truck
+  4: bus
+  5: motorcycle
+  6: bicycle

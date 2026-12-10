@@ -1,0 +1,357 @@
+{
+  "checkpoint": "/root/graduate_auto/third_party/dome-detr/cityscapes/dome-m-visdrone_cityscapes-init.pth",
+  "device": "NVIDIA GeForce RTX 5070",
+  "pytorch": "2.11.0+cu128",
+  "resolution": [
+    640,
+    640
+  ],
+  "batch_size": 1,
+  "precision": "FP32",
+  "method": "FlopCounterMode",
+  "training_parameters": 24288416,
+  "deployment_parameters": 23865611,
+  "first_GFLOPs": 192.553011712,
+  "mean_GFLOPs": 189.986377048,
+  "median_GFLOPs": 191.20668064,
+  "min_GFLOPs": 184.502699008,
+  "max_GFLOPs": 192.553011712,
+  "rows": [
+    {
+      "encoder_parts_GFLOPs": {
+        "DeFE": 11.49832448,
+        "mwas_processor": 21.210752,
+        "fpn_blocks.0": 4.6137344,
+        "fpn_blocks.1": 18.4549376,
+        "fpn_blocks.2": 73.8197504,
+        "pan_blocks.0": 18.4549376,
+        "pan_blocks.1": 4.6137344,
+        "pan_blocks.2": 1.1534336
+      },
+      "image_id": 1,
+      "file_name": "frankfurt_000000_000294_leftImg8bit.png",
+      "decoder_queries": 424,
+      "GFLOPs": 192.553011712,
+      "parts_GFLOPs": {
+        "DOME.backbone": 18.4899584,
+        "DOME.encoder": 163.61826048,
+        "DOME.decoder": 10.444792832
+      }
+    },
+    {
+      "encoder_parts_GFLOPs": {
+        "DeFE": 11.49832448,
+        "mwas_processor": 21.210752,
+        "fpn_blocks.0": 4.6137344,
+        "fpn_blocks.1": 18.4549376,
+        "fpn_blocks.2": 73.8197504,
+        "pan_blocks.0": 18.4549376,
+        "pan_blocks.1": 4.6137344,
+        "pan_blocks.2": 1.1534336
+      },
+      "image_id": 32,
+      "file_name": "frankfurt_000000_013240_leftImg8bit.png",
+      "decoder_queries": 340,
+      "GFLOPs": 191.29652224,
+      "parts_GFLOPs": {
+        "DOME.backbone": 18.4899584,
+        "DOME.encoder": 163.61826048,
+        "DOME.decoder": 9.18830336
+      }
+    },
+    {
+      "encoder_parts_GFLOPs": {
+        "DeFE": 11.49832448,
+        "mwas_processor": 21.210752,
+        "fpn_blocks.0": 4.6137344,
+        "fpn_blocks.1": 18.4549376,
+        "fpn_blocks.2": 73.8197504,
+        "pan_blocks.0": 18.4549376,
+        "pan_blocks.1": 4.6137344,
+        "pan_blocks.2": 1.1534336
+      },
+      "image_id": 63,
+      "file_name": "frankfurt_000001_005703_leftImg8bit.png",
+      "decoder_queries": 362,
+      "GFLOPs": 191.620015872,
+      "parts_GFLOPs": {
+        "DOME.backbone": 18.4899584,
+        "DOME.encoder": 163.61826048,
+        "DOME.decoder": 9.511796992
+      }
+    },
+    {
+      "encoder_parts_GFLOPs": {
+        "DeFE": 11.49832448,
+        "mwas_processor": 21.210752,
+        "fpn_blocks.0": 4.6137344,
+        "fpn_blocks.1": 18.4549376,
+        "fpn_blocks.2": 73.8197504,
+        "pan_blocks.0": 18.4549376,
+        "pan_blocks.1": 4.6137344,
+        "pan_blocks.2": 1.1534336
+      },
+      "image_id": 94,
+      "file_name": "frankfurt_000001_015091_leftImg8bit.png",
+      "decoder_queries": 393,
+      "GFLOPs": 192.082577536,
+      "parts_GFLOPs": {
+        "DOME.backbone": 18.4899584,
+        "DOME.encoder": 163.61826048,
+        "DOME.decoder": 9.974358656
+      }
+    },
+    {
+      "encoder_parts_GFLOPs": {
+        "DeFE": 11.49832448,
+        "mwas_processor": 18.1777664,
+        "fpn_blocks.0": 4.6137344,
+        "fpn_blocks.1": 18.4549376,
+        "fpn_blocks.2": 73.8197504,
+        "pan_blocks.0": 18.4549376,
+        "pan_blocks.1": 4.6137344,
+        "pan_blocks.2": 1.1534336
+      },
+      "image_id": 126,
+      "file_name": "frankfurt_000001_029600_leftImg8bit.png",
+      "decoder_queries": 354,
+      "GFLOPs": 188.468409088,
+      "parts_GFLOPs": {
+        "DOME.backbone": 18.4899584,
+        "DOME.encoder": 160.58527488,
+        "DOME.decoder": 9.393175808
+      }
+    },
+    {
+      "encoder_parts_GFLOPs": {
+        "DeFE": 11.49832448,
+        "mwas_processor": 21.210752,
+        "fpn_blocks.0": 4.6137344,
+        "fpn_blocks.1": 18.4549376,
+        "fpn_blocks.2": 73.8197504,
+        "pan_blocks.0": 18.4549376,
+        "pan_blocks.1": 4.6137344,
+        "pan_blocks.2": 1.1534336
+      },
+      "image_id": 157,
+      "file_name": "frankfurt_000001_043564_leftImg8bit.png",
+      "decoder_queries": 419,
+      "GFLOPs": 192.476602752,
+      "parts_GFLOPs": {
+        "DOME.backbone": 18.4899584,
+        "DOME.encoder": 163.61826048,
+        "DOME.decoder": 10.368383872
+      }
+    },
+    {
+      "encoder_parts_GFLOPs": {
+        "DeFE": 11.49832448,
+        "mwas_processor": 18.8503296,
+        "fpn_blocks.0": 4.6137344,
+        "fpn_blocks.1": 18.4549376,
+        "fpn_blocks.2": 73.8197504,
+        "pan_blocks.0": 18.4549376,
+        "pan_blocks.1": 4.6137344,
+        "pan_blocks.2": 1.1534336
+      },
+      "image_id": 188,
+      "file_name": "frankfurt_000001_054640_leftImg8bit.png",
+      "decoder_queries": 332,
+      "GFLOPs": 188.81918464,
+      "parts_GFLOPs": {
+        "DOME.backbone": 18.4899584,
+        "DOME.encoder": 161.25783808,
+        "DOME.decoder": 9.07138816
+      }
+    },
+    {
+      "encoder_parts_GFLOPs": {
+        "DeFE": 11.49832448,
+        "mwas_processor": 13.8260736,
+        "fpn_blocks.0": 4.6137344,
+        "fpn_blocks.1": 18.4549376,
+        "fpn_blocks.2": 73.8197504,
+        "pan_blocks.0": 18.4549376,
+        "pan_blocks.1": 4.6137344,
+        "pan_blocks.2": 1.1534336
+      },
+      "image_id": 219,
+      "file_name": "frankfurt_000001_062793_leftImg8bit.png",
+      "decoder_queries": 380,
+      "GFLOPs": 184.502699008,
+      "parts_GFLOPs": {
+        "DOME.backbone": 18.4899584,
+        "DOME.encoder": 156.23358208,
+        "DOME.decoder": 9.779158528
+      }
+    },
+    {
+      "encoder_parts_GFLOPs": {
+        "DeFE": 11.49832448,
+        "mwas_processor": 20.8729344,
+        "fpn_blocks.0": 4.6137344,
+        "fpn_blocks.1": 18.4549376,
+        "fpn_blocks.2": 73.8197504,
+        "pan_blocks.0": 18.4549376,
+        "pan_blocks.1": 4.6137344,
+        "pan_blocks.2": 1.1534336
+      },
+      "image_id": 251,
+      "file_name": "frankfurt_000001_073911_leftImg8bit.png",
+      "decoder_queries": 353,
+      "GFLOPs": 191.149380736,
+      "parts_GFLOPs": {
+        "DOME.backbone": 18.4899584,
+        "DOME.encoder": 163.28044288,
+        "DOME.decoder": 9.378979456
+      }
+    },
+    {
+      "encoder_parts_GFLOPs": {
+        "DeFE": 11.49832448,
+        "mwas_processor": 21.210752,
+        "fpn_blocks.0": 4.6137344,
+        "fpn_blocks.1": 18.4549376,
+        "fpn_blocks.2": 73.8197504,
+        "pan_blocks.0": 18.4549376,
+        "pan_blocks.1": 4.6137344,
+        "pan_blocks.2": 1.1534336
+      },
+      "image_id": 282,
+      "file_name": "lindau_000014_000019_leftImg8bit.png",
+      "decoder_queries": 401,
+      "GFLOPs": 192.20322624,
+      "parts_GFLOPs": {
+        "DOME.backbone": 18.4899584,
+        "DOME.encoder": 163.61826048,
+        "DOME.decoder": 10.09500736
+      }
+    },
+    {
+      "encoder_parts_GFLOPs": {
+        "DeFE": 11.49832448,
+        "mwas_processor": 21.210752,
+        "fpn_blocks.0": 4.6137344,
+        "fpn_blocks.1": 18.4549376,
+        "fpn_blocks.2": 73.8197504,
+        "pan_blocks.0": 18.4549376,
+        "pan_blocks.1": 4.6137344,
+        "pan_blocks.2": 1.1534336
+      },
+      "image_id": 313,
+      "file_name": "lindau_000045_000019_leftImg8bit.png",
+      "decoder_queries": 419,
+      "GFLOPs": 192.476602752,
+      "parts_GFLOPs": {
+        "DOME.backbone": 18.4899584,
+        "DOME.encoder": 163.61826048,
+        "DOME.decoder": 10.368383872
+      }
+    },
+    {
+      "encoder_parts_GFLOPs": {
+        "DeFE": 11.49832448,
+        "mwas_processor": 16.8350976,
+        "fpn_blocks.0": 4.6137344,
+        "fpn_blocks.1": 18.4549376,
+        "fpn_blocks.2": 73.8197504,
+        "pan_blocks.0": 18.4549376,
+        "pan_blocks.1": 4.6137344,
+        "pan_blocks.2": 1.1534336
+      },
+      "image_id": 344,
+      "file_name": "munster_000017_000019_leftImg8bit.png",
+      "decoder_queries": 315,
+      "GFLOPs": 186.553054592,
+      "parts_GFLOPs": {
+        "DOME.backbone": 18.4899584,
+        "DOME.encoder": 159.24260608,
+        "DOME.decoder": 8.820490112
+      }
+    },
+    {
+      "encoder_parts_GFLOPs": {
+        "DeFE": 11.49832448,
+        "mwas_processor": 14.8272384,
+        "fpn_blocks.0": 4.6137344,
+        "fpn_blocks.1": 18.4549376,
+        "fpn_blocks.2": 73.8197504,
+        "pan_blocks.0": 18.4549376,
+        "pan_blocks.1": 4.6137344,
+        "pan_blocks.2": 1.1534336
+      },
+      "image_id": 376,
+      "file_name": "munster_000049_000019_leftImg8bit.png",
+      "decoder_queries": 320,
+      "GFLOPs": 184.622099968,
+      "parts_GFLOPs": {
+        "DOME.backbone": 18.4899584,
+        "DOME.encoder": 157.23474688,
+        "DOME.decoder": 8.897394688
+      }
+    },
+    {
+      "encoder_parts_GFLOPs": {
+        "DeFE": 11.49832448,
+        "mwas_processor": 20.5353216,
+        "fpn_blocks.0": 4.6137344,
+        "fpn_blocks.1": 18.4549376,
+        "fpn_blocks.2": 73.8197504,
+        "pan_blocks.0": 18.4549376,
+        "pan_blocks.1": 4.6137344,
+        "pan_blocks.2": 1.1534336
+      },
+      "image_id": 407,
+      "file_name": "munster_000080_000019_leftImg8bit.png",
+      "decoder_queries": 359,
+      "GFLOPs": 190.900239232,
+      "parts_GFLOPs": {
+        "DOME.backbone": 18.4899584,
+        "DOME.encoder": 162.94283008,
+        "DOME.decoder": 9.467450752
+      }
+    },
+    {
+      "encoder_parts_GFLOPs": {
+        "DeFE": 11.49832448,
+        "mwas_processor": 19.8607104,
+        "fpn_blocks.0": 4.6137344,
+        "fpn_blocks.1": 18.4549376,
+        "fpn_blocks.2": 73.8197504,
+        "pan_blocks.0": 18.4549376,
+        "pan_blocks.1": 4.6137344,
+        "pan_blocks.2": 1.1534336
+      },
+      "image_id": 438,
+      "file_name": "munster_000111_000019_leftImg8bit.png",
+      "decoder_queries": 428,
+      "GFLOPs": 191.263980544,
+      "parts_GFLOPs": {
+        "DOME.backbone": 18.4899584,
+        "DOME.encoder": 162.26821888,
+        "DOME.decoder": 10.505803264
+      }
+    },
+    {
+      "encoder_parts_GFLOPs": {
+        "DeFE": 11.49832448,
+        "mwas_processor": 18.1777664,
+        "fpn_blocks.0": 4.6137344,
+        "fpn_blocks.1": 18.4549376,
+        "fpn_blocks.2": 73.8197504,
+        "pan_blocks.0": 18.4549376,
+        "pan_blocks.1": 4.6137344,
+        "pan_blocks.2": 1.1534336
+      },
+      "image_id": 469,
+      "file_name": "munster_000142_000019_leftImg8bit.png",
+      "decoder_queries": 376,
+      "GFLOPs": 188.794425856,
+      "parts_GFLOPs": {
+        "DOME.backbone": 18.4899584,
+        "DOME.encoder": 160.58527488,
+        "DOME.decoder": 9.719192576
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2500" height="1050" viewBox="0 0 2500 1050">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#374151"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7656A7"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#25313B}
+      .title{font-family:Georgia,'Times New Roman',serif;font-size:50px;font-weight:700}
+      .boxTitle{font-size:25px;font-weight:700}
+      .feature{font-family:Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;font-style:italic}
+      .fusionTitle{font-size:23px;font-weight:700;fill:#7656A7}
+      .weight{font-family:Georgia,'Times New Roman',serif;font-size:23px;font-weight:700;font-style:italic;fill:#7656A7}
+      .nodeSymbol{font-size:35px;font-weight:700;fill:#7656A7}
+      .flow{stroke:#374151;stroke-width:3.8;fill:none;marker-end:url(#arrow);stroke-linecap:round;stroke-linejoin:round}
+      .control{stroke:#7656A7;stroke-width:3.8;fill:none;stroke-dasharray:11 9;marker-end:url(#arrowPurple);stroke-linecap:round;stroke-linejoin:round}
+      .gate{stroke:#7656A7;stroke-width:3.8;fill:none;marker-end:url(#arrowPurple);stroke-linecap:round;stroke-linejoin:round}
+      .gatePlain{stroke:#7656A7;stroke-width:3.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <rect x="35" y="35" width="2430" height="980" rx="30" fill="#FFF9E8" stroke="#C6902F" stroke-width="3"/>
+  <text x="1250" y="105" text-anchor="middle" class="title">High-Frequency Fusion</text>
+
+  <!-- Dual-modal subbands enter one compact pairing node. -->
+  <rect x="65" y="250" width="210" height="110" rx="18" fill="#EAF3FA" stroke="#3B82C4" stroke-width="3"/><text x="170" y="295" text-anchor="middle" class="boxTitle">H^RGB</text><text x="170" y="334" text-anchor="middle" class="boxTitle">{LH, HL, HH}</text>
+  <rect x="65" y="690" width="210" height="110" rx="18" fill="#FCEDE4" stroke="#E97832" stroke-width="3"/><text x="170" y="735" text-anchor="middle" class="boxTitle">H^IR</text><text x="170" y="774" text-anchor="middle" class="boxTitle">{LH, HL, HH}</text>
+  <path d="M275 305H315V470H350" class="flow"/>
+  <path d="M275 745H315V580H350" class="flow"/>
+  <rect x="350" y="420" width="160" height="210" rx="18" fill="#F5F6F7" stroke="#87909A" stroke-width="3"/><text x="430" y="534" text-anchor="middle" class="boxTitle">Pair</text>
+
+  <!-- Top SW-Mamba, middle Task Gate, bottom HFE. -->
+  <path d="M510 470H570V315H650" class="flow"/>
+  <path d="M510 525H650" class="flow"/>
+  <path d="M510 580H570V735H650" class="flow"/>
+  <rect x="650" y="260" width="250" height="110" rx="18" fill="#FEF9E7" stroke="#D4A017" stroke-width="3"/><text x="775" y="324" text-anchor="middle" class="boxTitle">SW-Mamba</text>
+  <rect x="650" y="470" width="250" height="110" rx="18" fill="#EFEAF7" stroke="#7656A7" stroke-width="3"/><text x="775" y="534" text-anchor="middle" class="boxTitle">Task Gate</text>
+  <rect x="650" y="680" width="250" height="110" rx="18" fill="#E8EEF4" stroke="#7B8FA8" stroke-width="3"/><text x="775" y="744" text-anchor="middle" class="boxTitle">HFE</text>
+
+  <!-- Task condition enters only the middle gate branch. -->
+  
+  
+
+  <!-- Compact branch outputs. -->
+  <path d="M900 315H960" class="flow"/>
+  <path d="M900 525H960" class="flow"/>
+  <path d="M900 735H960" class="flow"/>
+  <rect x="960" y="275" width="170" height="80" rx="18" fill="#E7F5F2" stroke="#2A9D8F" stroke-width="3"/><text x="1045" y="324" text-anchor="middle" class="feature">F_H^M</text>
+  <rect x="960" y="485" width="170" height="80" rx="18" fill="#EFEAF7" stroke="#7656A7" stroke-width="3"/><text x="1045" y="534" text-anchor="middle" class="feature">w_H</text>
+  <rect x="960" y="695" width="170" height="80" rx="18" fill="#E8EEF4" stroke="#7B8FA8" stroke-width="3"/><text x="1045" y="744" text-anchor="middle" class="feature">F_H^HFE</text>
+
+  <!-- Candidate fusion: two complementary weights, two products, one sum. -->
+  
+  <path d="M1130 315H1375" class="flow"/>
+  <path d="M1130 735H1375" class="flow"/>
+  <circle cx="1410" cy="315" r="35" fill="#FFFFFF" stroke="#7656A7" stroke-width="4"/><text x="1410" y="326" text-anchor="middle" class="nodeSymbol">×</text>
+  <circle cx="1410" cy="735" r="35" fill="#FFFFFF" stroke="#7656A7" stroke-width="4"/><text x="1410" y="746" text-anchor="middle" class="nodeSymbol">×</text>
+
+  <!-- One w_H source splits cleanly upward and downward. -->
+  <path d="M1130 525H1170" class="gatePlain"/>
+  <circle cx="1170" cy="525" r="6" fill="#7656A7"/>
+  <path d="M1170 525V390H1410V350" class="gate"/>
+  <text x="1200" y="378" text-anchor="start" class="weight">w_H</text>
+  <path d="M1170 525V635H1200" class="gate"/>
+  <rect x="1200" y="600" width="160" height="70" rx="18" fill="#EFEAF7" stroke="#7656A7" stroke-width="3"/><text x="1280" y="644" text-anchor="middle" class="weight">1 − w_H</text>
+  <path d="M1360 635H1410V700" class="gate"/>
+
+  <!-- Products approach the sum from opposite directions. -->
+  <path d="M1445 315H1640V485" class="flow"/>
+  <path d="M1445 735H1640V565" class="flow"/>
+  <circle cx="1640" cy="525" r="40" fill="#FFFFFF" stroke="#7656A7" stroke-width="4"/><text x="1640" y="536" text-anchor="middle" class="nodeSymbol">+</text>
+  <path d="M1680 525H1770" class="flow"/>
+  <rect x="1770" y="480" width="180" height="90" rx="18" fill="#EFEAF7" stroke="#7656A7" stroke-width="3"/><text x="1860" y="534" text-anchor="middle" class="feature">F_H^out</text>
+
+  <!-- One shared high-frequency output group. -->
+  <path d="M1950 525H2000" class="flow"/>
+  <rect x="2000" y="465" width="120" height="120" rx="18" fill="#F5F6F7" stroke="#87909A" stroke-width="3"/><text x="2060" y="534" text-anchor="middle" class="boxTitle">Split</text>
+  <path d="M2120 525H2200" class="flow"/>
+  <text x="2290" y="305" text-anchor="middle" class="boxTitle">Shared Output</text>
+  <rect x="2200" y="340" width="180" height="370" rx="18" fill="#EFEAF7" stroke="#7656A7" stroke-width="3"/><line x1="2200" y1="463.3333333333333" x2="2380" y2="463.3333333333333" stroke="#7656A7" stroke-width="2"/><line x1="2200" y1="586.6666666666666" x2="2380" y2="586.6666666666666" stroke="#7656A7" stroke-width="2"/><text x="2290" y="410.6666666666667" text-anchor="middle" class="feature">F̂_LH</text><text x="2290" y="534" text-anchor="middle" class="feature">F̂_HL</text><text x="2290" y="657.3333333333333" text-anchor="middle" class="feature">F̂_HH</text>
+</svg>

@@ -1,0 +1,46 @@
+__include__: ['./Dome-M-VisDrone.yml']
+
+output_dir: ../output/dome_m_visdrone_cityscapes_6cls/seed3407
+num_classes: 6
+eval_spatial_size: [640, 640]
+sync_bn: False
+
+evaluator:
+    type: CocoEvaluator
+
+optimizer:
+    lr: 0.00005
+    params:
+        - {params: '^(?=.*backbone)(?!.*norm|bn).*$', lr: 0.000005}
+        - {params: '^(?=.*backbone)(?=.*norm|bn).*$', lr: 0.000005, weight_decay: 0}
+        - {params: '^(?=.*(?:encoder|decoder))(?=.*(?:norm|bn|bias)).*$', weight_decay: 0}
+
+train_dataloader:
+    total_batch_size: 2
+    dataset:
+        img_folder: /root/datasets/Cityscapes/processed/coco_7cls_v1/images/train
+        ann_file: ../cityscapes/instances_train_6cls_with_ignore.json
+        transforms:
+            ops:
+                - {type: RandomPhotometricDistort, p: 0.5}
+                - {type: RandomZoomOut, fill: 0}
+                - {type: RandomIoUCrop, p: 0.8}
+                - {type: SanitizeBoundingBoxes, min_size: 1}
+                - {type: RandomHorizontalFlip}
+                - {type: Resize, size: [640, 640]}
+                - {type: SanitizeBoundingBoxes, min_size: 1}
+                - {type: ConvertPILImage, dtype: 'float32', scale: True}
+                - {type: ConvertBoxes, fmt: 'cxcywh', normalize: True}
+    collate_fn:
+        base_size: 640
+        base_size_repeat: null
+
+val_dataloader:
+    total_batch_size: 2
+    dataset:
+        img_folder: /root/datasets/Cityscapes/processed/coco_7cls_v1/images/val
+        ann_file: ../cityscapes/instances_val_6cls_with_ignore.json
+        transforms:
+            ops:
+                - {type: Resize, size: [640, 640]}
+                - {type: ConvertPILImage, dtype: 'float32', scale: True}

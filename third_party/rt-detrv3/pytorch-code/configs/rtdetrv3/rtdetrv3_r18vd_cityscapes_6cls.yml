@@ -1,0 +1,42 @@
+_BASE_: ['./rtdetrv3_r18vd_6x_coco.yml']
+
+save_dir: /root/graduate_auto/third_party/cityscapes-finetune/output/rt-detrv3-r18/seed3407
+pretrain_weights: /root/graduate_auto/third_party/cityscapes-finetune/rt-detrv3-r18-coco-6cls.pth
+num_classes: 6
+epoch: 50
+amp: True
+validate: True
+
+TrainDataset:
+    dataset_dir: /root/datasets/Cityscapes/processed/coco_7cls_v1/images
+    image_dir: train
+    anno_path: /root/graduate_auto/derived_annotations/cityscapes/instances_train_6cls_with_ignore.json
+    allow_empty: True
+
+EvalDataset:
+    dataset_dir: /root/datasets/Cityscapes/processed/coco_7cls_v1/images
+    image_dir: val
+    anno_path: /root/graduate_auto/derived_annotations/cityscapes/instances_val_6cls_with_ignore.json
+
+TrainReader:
+    batch_size: 2
+    batch_transforms:
+        - BatchRandomResize: {target_size: [640, 640], random_size: False, random_interp: True, keep_ratio: False}
+        - NormalizeImage: {mean: [0., 0., 0.], std: [1., 1., 1.], norm_type: none}
+        - NormalizeBox: {retain_origin_box: true}
+        - BboxXYXY2XYWH: {}
+        - Permute: {}
+        - PadGT: {only_origin_box: true}
+
+EvalReader:
+    batch_size: 2
+
+LearningRate:
+    schedulers:
+        - name: PiecewiseDecay
+          gamma: 0.1
+          milestones: [35, 45]
+          use_warmup: true
+        - name: LinearWarmup
+          start_factor: 0.001
+          steps: 1000

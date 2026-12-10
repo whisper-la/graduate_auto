@@ -1,0 +1,35 @@
+__include__: ['../d-fine/code/configs/dfine/dfine_hgnetv2_l_coco.yml']
+
+output_dir: /root/graduate_auto/third_party/cityscapes-finetune/output/d-fine-l/seed3407
+num_classes: 6
+remap_mscoco_category: False
+eval_spatial_size: [640, 640]
+sync_bn: False
+checkpoint_freq: 50
+scaler:
+    init_scale: 128
+epochs: 50
+
+HGNetv2:
+    pretrained: False
+lr_scheduler:
+    milestones: [35, 45]
+
+train_dataloader:
+    total_batch_size: 10
+    dataset:
+        img_folder: /root/datasets/Cityscapes/processed/coco_7cls_v1/images/train
+        ann_file: /root/graduate_auto/third_party/dome-detr/cityscapes/instances_train_6cls_with_ignore.json
+        transforms:
+            policy:
+                epoch: 45
+    collate_fn:
+        base_size: 640
+        base_size_repeat: null
+        stop_epoch: 45
+
+val_dataloader:
+    total_batch_size: 10
+    dataset:
+        img_folder: /root/datasets/Cityscapes/processed/coco_7cls_v1/images/val
+        ann_file: /root/graduate_auto/third_party/dome-detr/cityscapes/instances_val_6cls_with_ignore.json

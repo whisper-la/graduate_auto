@@ -1,0 +1,43 @@
+__include__: ['../deimv2/code/configs/deimv2/deimv2_dinov3_s_coco.yml']
+
+output_dir: /root/graduate_auto/third_party/cityscapes-finetune/output/deimv2-s/seed3407
+num_classes: 6
+remap_mscoco_category: False
+eval_spatial_size: [640, 640]
+sync_bn: False
+checkpoint_freq: 50
+scaler:
+    init_scale: 128
+epoches: 50
+
+flat_epoch: 29
+no_aug_epoch: 5
+
+DINOv3STAs:
+    weights_path: null
+    interaction_indexes: [5, 8, 11]
+
+DEIMCriterion:
+    matcher:
+        matcher_change_epoch: 35
+
+train_dataloader:
+    total_batch_size: 14
+    dataset:
+        img_folder: /root/datasets/Cityscapes/processed/coco_7cls_v1/images/train
+        ann_file: /root/graduate_auto/third_party/dome-detr/cityscapes/instances_train_6cls_with_ignore.json
+        transforms:
+            policy:
+                epoch: [4, 29, 45]
+    collate_fn:
+        base_size: 640
+        base_size_repeat: null
+        stop_epoch: 45
+        mixup_epochs: [4, 29]
+        copyblend_epochs: [4, 45]
+
+val_dataloader:
+    total_batch_size: 14
+    dataset:
+        img_folder: /root/datasets/Cityscapes/processed/coco_7cls_v1/images/val
+        ann_file: /root/graduate_auto/third_party/dome-detr/cityscapes/instances_val_6cls_with_ignore.json

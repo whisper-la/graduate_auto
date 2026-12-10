@@ -1,0 +1,5 @@
+{
+    "best_epoch": 40,
+    "checkpoint": "third_party/cityscapes-finetune/output/rt-detrv3-r18/seed3407/epoch_40.pth",
+    "evaluated_epochs": 50
+}

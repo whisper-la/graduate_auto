@@ -1,0 +1,6 @@
+[12/07 14:32:10] INFO     Loaded EMA weights from      src/detrs/cli/eval.py:173
+                          /root/graduate_auto/third_pa                          
+                          rty/cityscapes-finetune/outp                          
+                          ut/rt-detrv3-r18/seed3407/ep                          
+                          och_40.pth                                            
+{"model": "RT-DETRv3-R18", "checkpoint": "third_party/cityscapes-finetune/output/rt-detrv3-r18/seed3407/epoch_40.pth", "parameters_M": "22.26", "flops_GFLOPs": "62.26", "flops_method": "PyTorch FlopCounterMode 已注册算子（GPU 输入到检测输出，一次乘加计 2 FLOPs）", "fps": "74.29", "latency_ms": "13.4613", "round_latency_ms": "13.6933/13.3606/13.4613", "device": "NVIDIA GeForce RTX 5070", "pytorch_version": "2.11.0+cu128", "cuda_version": "12.8", "input_size": "640x640", "batch_size": 1, "precision": "FP32", "fuse_repvgg": false}

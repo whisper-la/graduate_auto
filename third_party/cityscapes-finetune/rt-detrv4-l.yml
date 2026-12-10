@@ -1,0 +1,45 @@
+__include__: ['../rt-detrv4/code/configs/dfine/dfine_hgnetv2_l_coco.yml', '../rt-detrv4/code/configs/base/rtv4.yml']
+
+output_dir: third_party/cityscapes-finetune/output/rt-detrv4-l-120ep/seed3407
+num_classes: 6
+remap_mscoco_category: False
+eval_spatial_size: [640, 640]
+sync_bn: False
+checkpoint_freq: 50
+scaler:
+    init_scale: 128
+epoches: 120
+
+flat_epoch: 64
+no_aug_epoch: 12
+
+HGNetv2:
+    pretrained: False
+RTv4Criterion:
+    losses: [mal, boxes, local]
+
+optimizer:
+    params:
+        - {params: '^(?=.*backbone)(?!.*norm|bn).*$', lr: 0.000025}
+        - {params: '^(?=.*(?:encoder|decoder))(?=.*(?:norm|bn)).*$', weight_decay: 0.0}
+    lr: 0.0005
+
+train_dataloader:
+    total_batch_size: 8
+    dataset:
+        img_folder: ../datasets/Cityscapes/processed/coco_7cls_v1/images/train
+        ann_file: third_party/dome-detr/cityscapes/instances_train_6cls_with_ignore.json
+        transforms:
+            policy:
+                epoch: [4, 64, 108]
+    collate_fn:
+        base_size: 640
+        base_size_repeat: null
+        stop_epoch: 108
+        mixup_epochs: [4, 64]
+
+val_dataloader:
+    total_batch_size: 8
+    dataset:
+        img_folder: ../datasets/Cityscapes/processed/coco_7cls_v1/images/val
+        ann_file: third_party/dome-detr/cityscapes/instances_val_6cls_with_ignore.json

@@ -1,0 +1,9 @@
+__include__: ['./rt-detrv4-s-fdcp-p3.yml']
+
+output_dir: third_party/cityscapes-finetune/output/rt-detrv4-s-fdcp-120ep/seed3407
+
+FDCPHybridEncoder:
+    include_p2: True
+
+DFINETransformer:
+    feat_strides: [4, 8, 16]

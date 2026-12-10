@@ -1,0 +1,7 @@
+Training ViT-Tiny from scratch...
+Using Lite Spatial Prior Module with inplanes=16
+     --- Use Gateway@True ---
+     --- Use Share Bbox Head@False ---
+     --- Use Share Score Head@False ---
+     --- Wide Layer@1 ---
+{"model": "DEIMv2-S", "checkpoint": "third_party/cityscapes-finetune/output/deimv2-s/seed3407/best_stg2.pth", "parameters_M": "9.69", "flops_GFLOPs": "49.38", "flops_method": "PyTorch FlopCounterMode 已注册算子（GPU 输入到检测输出，一次乘加计 2 FLOPs）", "fps": "56.25", "latency_ms": "17.7786", "round_latency_ms": "17.7786/18.0655/17.5219", "device": "NVIDIA GeForce RTX 5070", "pytorch_version": "2.11.0+cu128", "cuda_version": "12.8", "input_size": "640x640", "batch_size": 1, "precision": "FP32", "fuse_repvgg": false}

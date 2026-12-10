@@ -1,0 +1,85 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.uv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Model, data, and training artifacts
+*.onnx
+*.pdparams
+!tests/unit/conversion/fixtures/*.pdparams
+*.pdopt
+*.pth
+*.pt
+*.torchscript
+/checkpoints/
+/data/
+/datasets/
+logs/
+output/
+outputs/
+pretrained_models/
+runs/
+wandb/
+
+# Environment variables
+.env*
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+*.cover
+
+# Docs site build output
+site/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Temporary files
+*.bak
+*.tmp
+
+# Local agent CLI session state
+.zcode/

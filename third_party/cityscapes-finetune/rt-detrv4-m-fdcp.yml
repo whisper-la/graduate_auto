@@ -1,0 +1,20 @@
+__include__: ['./rt-detrv4-m.yml']
+
+output_dir: third_party/cityscapes-finetune/output/rt-detrv4-m-fdcp-192-120ep/seed3407
+
+RTv4:
+    encoder: FDCPHybridEncoder
+
+HGNetv2:
+    return_idx: [0, 1, 2, 3]
+
+FDCPHybridEncoder:
+    in_channels: [96, 384, 768, 1536]
+    hidden_dim: 256
+    expansion: 0.5
+    semantic4_expansion: 0.75
+    depth_mult: 0.67
+    include_p2: True
+
+DFINETransformer:
+    feat_strides: [4, 8, 16]
