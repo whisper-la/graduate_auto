@@ -4,6 +4,9 @@
 /.conda/
 /.venv/
 /datasets/
+/data_manifests/
+/derived_annotations/
+/third_party/dome-detr/cityscapes/instances_*_6cls_with_ignore.json
 /papers/
 /s11227-024-06766-7.pdf
 /Clash.Verge_*.deb

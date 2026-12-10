@@ -1,6 +1,9 @@
 # RT-DETRv4 道路小目标检测实验
 
-从项目根目录启动训练。把仓库检出到 `datasets/` 的同级目录，S、M 和 L 配置会从 `../datasets/Cityscapes/processed/coco_7cls_v1/images/{train,val}` 读取图片。六类 COCO 标注随仓库提供。
+从项目根目录启动训练。把仓库检出到 `datasets/` 的同级目录。S、M 和 L 配置共用以下 Cityscapes 数据路径。
+
+- 图片位于 `../datasets/Cityscapes/processed/coco_7cls_v1/images/{train,val}`。
+- v4 六类标注位于 `../datasets/Cityscapes/processed/coco_6cls_v4/annotations/instances_{train,val}_6cls_with_ignore.json`。
 
 ## 服务器检出
 
@@ -8,7 +11,7 @@
 
 ```bash
 cd /home/user/whisper/graduate_workspace
-git clone https://github.com/whisper-la/graduate_auto.git graduate_auto
+git clone --depth 1 https://github.com/whisper-la/graduate_auto.git graduate_auto
 cd graduate_auto
 ```
 
@@ -37,4 +40,4 @@ python3 third_party/rt-detrv4/code/train.py \
     --output-dir third_party/cityscapes-finetune/output/rt-detrv4-m-fdcp-run01/seed3407
 ```
 
-跨机器续训时，另行带上对应实验的完整检查点和日志，用 `-r` 指定检查点，并沿用该次实验的配置、种子和 batch。数据集图片、训练产物和本机 Conda 环境由各机器单独管理。 [FDCP 设计](docs/chapter3/method/fdcp_rtdetrv4_current_design.md)
+跨机器续训时，另行带上对应实验的完整检查点和日志，用 `-r` 指定检查点，并沿用该次实验的配置、种子和 batch。评估 v4 时，使用对应训练配置和检查点，并加 `--test-only`。数据、训练产物和本机 Conda 环境由各机器单独管理。 [FDCP 设计](docs/chapter3/method/fdcp_rtdetrv4_current_design.md)

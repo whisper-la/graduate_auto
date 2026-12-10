@@ -28,7 +28,7 @@ train_dataloader:
     total_batch_size: 8
     dataset:
         img_folder: ../datasets/Cityscapes/processed/coco_7cls_v1/images/train
-        ann_file: third_party/dome-detr/cityscapes/instances_train_6cls_with_ignore.json
+        ann_file: ../datasets/Cityscapes/processed/coco_6cls_v4/annotations/instances_train_6cls_with_ignore.json
         transforms:
             policy:
                 epoch: [4, 64, 108]
@@ -42,4 +42,4 @@ val_dataloader:
     total_batch_size: 8
     dataset:
         img_folder: ../datasets/Cityscapes/processed/coco_7cls_v1/images/val
-        ann_file: third_party/dome-detr/cityscapes/instances_val_6cls_with_ignore.json
+        ann_file: ../datasets/Cityscapes/processed/coco_6cls_v4/annotations/instances_val_6cls_with_ignore.json
