@@ -1,0 +1,15 @@
+__include__: ['./rt-detrv4-l.yml']
+
+output_dir: third_party/cityscapes-finetune/output/rt-detrv4-l-50ep/seed3407
+epoches: 50
+flat_epoch: 29
+no_aug_epoch: 5
+
+train_dataloader:
+    dataset:
+        transforms:
+            policy:
+                epoch: [4, 29, 45]
+    collate_fn:
+        stop_epoch: 45
+        mixup_epochs: [4, 29]
