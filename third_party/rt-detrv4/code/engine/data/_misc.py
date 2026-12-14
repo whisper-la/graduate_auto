@@ -36,6 +36,10 @@ else:
 
 
 
+class BRHCBackgroundMask(Mask):
+    pass
+
+
 def convert_to_tv_tensor(tensor: Tensor, key: str, box_format='xyxy', spatial_size=None) -> Tensor:
     """
     Args:

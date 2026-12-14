@@ -517,7 +517,7 @@ class FDCPHybridEncoder(nn.Module):
         self.out3 = CSPLayer(hidden_dim * 2, hidden_dim, blocks, expansion=expansion)
         self.out4 = CSPLayer(hidden_dim * 2, hidden_dim, blocks, expansion=expansion)
 
-    def forward(self, feats):
+    def forward(self, feats, return_detail=False):
         c2, *semantic_feats = feats
         l3, l4, l5 = [proj(feat) for proj, feat in zip(self.input_proj, semantic_feats)]
         h, w = l5.shape[-2:]
@@ -542,4 +542,5 @@ class FDCPHybridEncoder(nn.Module):
         d4 = self.detail_down4(d3)
         p3 = self.out3(torch.cat((d3, u3), dim=1))
         p4 = self.out4(torch.cat((d4, u4), dim=1))
-        return [p3, p4, e5] if self.out2 is None else [self.out2(d2, u3), p3, p4]
+        outputs = [p3, p4, e5] if self.out2 is None else [self.out2(d2, u3), p3, p4]
+        return (outputs, d2) if return_detail else outputs

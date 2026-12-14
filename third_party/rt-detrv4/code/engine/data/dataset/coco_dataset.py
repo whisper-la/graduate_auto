@@ -5,6 +5,8 @@ Mostly copy-paste from https://github.com/pytorch/vision/blob/13b35ff/references
 Copyright(c) 2023 lyuwenyu. All Rights Reserved.
 """
 
+import math
+
 import torch
 import torch.utils.data
 
@@ -14,7 +16,7 @@ from PIL import Image
 import faster_coco_eval
 import faster_coco_eval.core.mask as coco_mask
 from ._dataset import DetDataset
-from .._misc import convert_to_tv_tensor
+from .._misc import BRHCBackgroundMask, convert_to_tv_tensor
 from ...core import register
 
 torchvision.disable_beta_transforms_warning()
@@ -29,7 +31,8 @@ class CocoDetection(torchvision.datasets.CocoDetection, DetDataset):
     __inject__ = ['transforms', ]
     __share__ = ['remap_mscoco_category']
 
-    def __init__(self, img_folder, ann_file, transforms, return_masks=False, remap_mscoco_category=False):
+    def __init__(self, img_folder, ann_file, transforms, return_masks=False, remap_mscoco_category=False,
+                 brhc_mask=False):
         super(CocoDetection, self).__init__(img_folder, ann_file)
         self._transforms = transforms
         self.prepare = ConvertCocoPolysToMask(return_masks)
@@ -37,6 +40,7 @@ class CocoDetection(torchvision.datasets.CocoDetection, DetDataset):
         self.ann_file = ann_file
         self.return_masks = return_masks
         self.remap_mscoco_category = remap_mscoco_category
+        self.brhc_mask = brhc_mask
 
     def __getitem__(self, idx):
         img, target = self.load_item(idx)
@@ -45,9 +49,9 @@ class CocoDetection(torchvision.datasets.CocoDetection, DetDataset):
         return img, target
 
     def load_item(self, idx):
-        image, target = super(CocoDetection, self).__getitem__(idx)
+        image, annotations = super(CocoDetection, self).__getitem__(idx)
         image_id = self.ids[idx]
-        target = {'image_id': image_id, 'annotations': target}
+        target = {'image_id': image_id, 'annotations': annotations}
 
         if self.remap_mscoco_category:
             image, target = self.prepare(image, target, category2label=mscoco_category2label)
@@ -61,6 +65,18 @@ class CocoDetection(torchvision.datasets.CocoDetection, DetDataset):
 
         if 'masks' in target:
             target['masks'] = convert_to_tv_tensor(target['masks'], key='masks')
+
+        if self.brhc_mask:
+            # 在过滤 crowd 和增强前保留所有标注框覆盖的区域。
+            width, height = image.size
+            background = torch.ones((height, width), dtype=torch.bool)
+            for annotation in annotations:
+                x, y, w, h = annotation['bbox']
+                left, top = max(0, math.floor(x)), max(0, math.floor(y))
+                right, bottom = min(width, math.ceil(x + w)), min(height, math.ceil(y + h))
+                if right > left and bottom > top:
+                    background[top:bottom, left:right] = False
+            target['brhc_background'] = BRHCBackgroundMask(background)
 
         return image, target
 

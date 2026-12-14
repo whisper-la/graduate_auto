@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional
 
 from .._misc import convert_to_tv_tensor, _boxes_keys
 from .._misc import Image, Video, Mask, BoundingBoxes
-from .._misc import SanitizeBoundingBoxes
+from .._misc import BRHCBackgroundMask, SanitizeBoundingBoxes as TorchvisionSanitizeBoundingBoxes
 
 from ...core import register
 torchvision.disable_beta_transforms_warning()
@@ -30,9 +30,16 @@ Resize = register()(T.Resize)
 # ToImageTensor = register()(T.ToImageTensor)
 # ConvertDtype = register()(T.ConvertDtype)
 # PILToTensor = register()(T.PILToTensor)
-SanitizeBoundingBoxes = register(name='SanitizeBoundingBoxes')(SanitizeBoundingBoxes)
 RandomCrop = register()(T.RandomCrop)
 Normalize = register()(T.Normalize)
+
+
+@register()
+class SanitizeBoundingBoxes(TorchvisionSanitizeBoundingBoxes):
+    def transform(self, inpt, params):
+        if isinstance(inpt, BRHCBackgroundMask):
+            return inpt
+        return super().transform(inpt, params)
 
 
 @register()

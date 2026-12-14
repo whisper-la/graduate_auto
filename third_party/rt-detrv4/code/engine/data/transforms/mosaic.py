@@ -9,7 +9,7 @@ import torchvision.transforms.v2.functional as F
 import random
 from PIL import Image
 
-from .._misc import convert_to_tv_tensor
+from .._misc import BRHCBackgroundMask, convert_to_tv_tensor
 from ...core import register
 
 
@@ -39,7 +39,8 @@ class Mosaic(T.Transform):
         self.resize = T.Resize(size=output_size, max_size=max_size)
         self.probability = probability
         self.affine_transform = T.RandomAffine(degrees=rotation_range, translate=translation_range,
-                                               scale=scaling_range, fill=fill_value)
+                                               scale=scaling_range,
+                                               fill={'others': fill_value, BRHCBackgroundMask: 0})
         self.use_cache = use_cache
         self.mosaic_cache = []
         self.max_cached_images = max_cached_images
@@ -103,7 +104,8 @@ class Mosaic(T.Transform):
 
         merged_target = {}
         for key in mosaic_target[0]:
-            merged_target[key] = torch.cat([target[key] for target in mosaic_target])
+            if key != 'brhc_background':
+                merged_target[key] = torch.cat([target[key] for target in mosaic_target])
 
         return merged_image, merged_target
 
@@ -118,6 +120,8 @@ class Mosaic(T.Transform):
         offsets = torch.tensor([[0, 0], [max_width, 0], [0, max_height], [max_width, max_height]]).repeat(1, 2)
         merged_target = {}
         for key in targets[0]:
+            if key == 'brhc_background':
+                continue
             if key == 'boxes':
                 values = [target[key] + offsets[i] for i, target in enumerate(targets)]
             else:
@@ -151,6 +155,7 @@ class Mosaic(T.Transform):
         if self.use_cache:
             mosaic_samples, max_height, max_width = self.load_samples_from_cache(image, target, self.mosaic_cache)
             mosaic_image, mosaic_target = self.create_mosaic_from_cache(mosaic_samples, max_height, max_width)
+            resized_targets = [sample['labels'] for sample in mosaic_samples]
         else:
             resized_images, resized_targets, max_height, max_width = self.load_samples_from_dataset(image, target,dataset)
             mosaic_image, mosaic_target = self.create_mosaic_from_dataset(resized_images, resized_targets, max_height, max_width)
@@ -161,6 +166,15 @@ class Mosaic(T.Transform):
                                                           spatial_size=mosaic_image.size[::-1])
         if 'masks' in mosaic_target:
             mosaic_target['masks'] = convert_to_tv_tensor(mosaic_target['masks'], 'masks')
+
+        if 'brhc_background' in target:
+            background = torch.zeros((max_height * 2, max_width * 2), dtype=torch.bool)
+            for index, sample_target in enumerate(resized_targets):
+                mask = sample_target['brhc_background']
+                y, x = (index // 2) * max_height, (index % 2) * max_width
+                height, width = mask.shape
+                background[y:y + height, x:x + width] = mask
+            mosaic_target['brhc_background'] = BRHCBackgroundMask(background)
 
         # Apply affine transformations
         mosaic_image, mosaic_target = self.affine_transform(mosaic_image, mosaic_target)

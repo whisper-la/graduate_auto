@@ -27,7 +27,7 @@ class YAMLConfig(BaseConfig):
     def __init__(self, cfg_path: str, **kwargs) -> None:
         super().__init__()
 
-        cfg = load_config(cfg_path)
+        cfg = load_config(cfg_path, {})
         cfg = merge_dict(cfg, kwargs)
 
         self.yaml_cfg = copy.deepcopy(cfg)
@@ -205,6 +205,8 @@ class YAMLConfig(BaseConfig):
     def build_dataloader(self, name: str):
         bs = self.get_rank_batch_size(self.yaml_cfg[name])
         global_cfg = self.global_cfg
+        if name == 'train_dataloader' and self.yaml_cfg.get('brhc_weight', 0) > 0:
+            global_cfg[name]['dataset']['brhc_mask'] = True
         if 'total_batch_size' in global_cfg[name]:
             # pop unexpected key for dataloader init
             _ = global_cfg[name].pop('total_batch_size')

@@ -16,6 +16,7 @@ import copy
 
 from .dfine_utils import bbox2distance
 from .box_ops import box_cxcywh_to_xyxy, box_iou, generalized_box_iou
+from .brhc import brhc_local8_loss
 from ..misc.dist_utils import get_world_size, is_dist_available_and_initialized
 from ..core import register
 
@@ -28,7 +29,7 @@ _logger = logging.getLogger(__name__)
 class RTv4Criterion(nn.Module):
     """ This class computes the loss for RT-DETRv4.
     """
-    __share__ = ['num_classes', ]
+    __share__ = ['num_classes', 'brhc_weight']
     __inject__ = ['matcher', ]
 
     def __init__(self, \
@@ -44,6 +45,7 @@ class RTv4Criterion(nn.Module):
                  mal_alpha=None,
                  use_uni_set=True,
                  distill_adaptive_params=None,
+                 brhc_weight=0.0,
                  ):
         """Create the criterion.
         Parameters:
@@ -71,6 +73,7 @@ class RTv4Criterion(nn.Module):
         self.use_uni_set = use_uni_set
 
         self.distill_adaptive_params = distill_adaptive_params
+        self.brhc_weight = brhc_weight
 
 
     def loss_distillation(self, outputs, targets, indices, num_boxes, **kwargs):
@@ -330,7 +333,7 @@ class RTv4Criterion(nn.Module):
              targets: list of dicts, such that len(targets) == batch_size.
                       The expected keys in each dict depends on the losses applied, see each loss' doc
         """
-        outputs_without_aux = {k: v for k, v in outputs.items() if 'aux' not in k}
+        outputs_without_aux = {k: v for k, v in outputs.items() if 'aux' not in k and k != 'brhc_detail'}
 
         # Retrieve the matching between the outputs of the last layer and the targets
         indices = self.matcher(outputs_without_aux, targets)['indices']
@@ -476,6 +479,8 @@ class RTv4Criterion(nn.Module):
 
         # For debugging Objects365 pre-train.
         losses = {k: torch.nan_to_num(v, nan=0.0) for k, v in losses.items()}
+        if self.training and self.brhc_weight > 0:
+            losses['loss_brhc'] = self.brhc_weight * brhc_local8_loss(outputs['brhc_detail'], targets)
         return losses
 
     def get_loss_meta_info(self, loss, outputs, targets, indices):
